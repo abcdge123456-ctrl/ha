@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>蒋婷婷 · 姐姐生日快乐</title>
+  <link rel="preload" href="./app.css" as="style">
+  <link rel="stylesheet" href="./app.css" />
+</head>
+<body>
+  <div id="bg" class="bg"></div>
+  <canvas id="bgCanvas"></canvas>
+  <canvas id="fxCanvas"></canvas>
+  <div id="floatLayer"></div>
+  <div id="toastLayer"></div>
+
+  <div id="ui">
+    <div class="chip" id="helpChip"><span class="dot"></span><span>轻触 / 双击 / 长按 / 滑动</span></div>
+    <button class="chip primary" id="musicBtn"><span class="dot"></span><span id="musicTxt">音乐：开</span></button>
+  </div>
+
+  <button class="tiktok interactive" id="bdBtn" aria-label="抖音BD彩蛋">
+    <svg viewBox="0 0 24 24" fill="none">
+      <path d="M14 3v11.1a3.9 3.9 0 1 1-3.7-3.9" stroke="rgba(56,56,67,.82)" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M14 5.2c1.1 2.5 3 3.9 6 4.1" stroke="rgba(223,195,122,.92)" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M6.4 21.2h11.2" stroke="rgba(255,173,193,.92)" stroke-width="1.8" stroke-linecap="round"/>
+      <text x="12" y="16.6" text-anchor="middle" font-size="7.2" fill="rgba(56,56,67,.72)" font-family="ui-sans-serif,system-ui">BD</text>
+    </svg>
+  </button>
+
+  <div id="ski">
+    <div class="skier">
+      <svg viewBox="0 0 120 120" fill="none">
+        <path d="M20 90c26 10 54 10 80 0" stroke="rgba(207,228,255,.92)" stroke-width="5" stroke-linecap="round"/>
+        <path d="M26 98c30 10 60 10 88 0" stroke="rgba(207,228,255,.58)" stroke-width="4" stroke-linecap="round"/>
+        <path d="M72 34c-10 12-18 28-22 44" stroke="rgba(255,255,255,.92)" stroke-width="4" stroke-linecap="round"/>
+        <path d="M58 56c10 2 18 8 24 16" stroke="rgba(255,255,255,.92)" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="76" cy="28" r="8" fill="rgba(255,255,255,.92)"/>
+        <path d="M45 66c10 12 22 18 36 18" stroke="rgba(223,195,122,.86)" stroke-width="4" stroke-linecap="round"/>
+        <path d="M38 80c12 12 28 18 46 18" stroke="rgba(255,173,193,.86)" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <div id="stage">
+    <div class="pages" id="pages">
+      <section class="page home" data-page="0">
+        <div class="panel fadeEnter">
+          <div class="hero">
+            <div class="title">蒋婷婷</div>
+            <div class="subtitle">To my dearest 姐姐 · a page made only for you</div>
+            <div class="micro">上下滑动切换页面 · 左右滑动让首饰与气球更灵动</div>
+          </div>
+          <div class="homeArt">
+            <div class="homeFrame" id="homeFrame">
+            <div class="homeBadge interactive" id="homeBadge"><b>4+1=5</b> · 低调刻在光里</div>
+              <div class="homeHint">点首饰会发光<br/>点气球会温柔炸开</div>
+            </div>
+          </div>
+          <div class="ctaRow">
+            <button class="btn primary bouncy" id="goGame">开始游戏</button>
+            <button class="btn bouncy" id="goBless">进入祝福</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="page game" data-page="1">
+        <div class="panel">
+          <div class="gameTop">
+            <div class="gameName">为姐姐收集美好 · Collect Beauty for My Sister</div>
+            <div class="gameMeta">
+              <div>得分：<span id="score">0</span></div>
+              <div>时间：<span id="time">60</span>s</div>
+            </div>
+          </div>
+          <div class="gameField" id="gameField">
+            <div class="gameSide">
+              <button class="btn" id="restartGame">重新游戏</button>
+              <button class="btn" id="backHome1">返回首页</button>
+              <button class="btn" id="toBless1">进入祝福</button>
+            </div>
+            <div class="trayWrap">
+              <div class="tray interactive" id="tray" aria-label="爱心托盘"></div>
+            </div>
+          </div>
+          <div class="gameBtns">
+            <button class="btn primary" id="startGame">开始</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="page bless" data-page="2">
+        <div class="panel">
+          <div class="blessWrap">
+            <div class="blessTitle">致我最亲的姐姐蒋婷婷：</div>
+            <div class="blessText" id="blessText">
+              <div class="seg" data-seg="1">
+                愿你遍历山河，仍觉人间值得；愿你职场顺意，<strong>抖音BD</strong>之路闪闪发光，忙碌有度，辛苦有回甘，每一份付出都有回响。
+              </div>
+              <div class="seg" data-seg="2" style="margin-top:14px">
+                愿你被世界温柔以待，眼里有光，心中有爱，佩戴光芒，不负韶华，滑雪时尽兴自在，日常里喜乐安康，不慌不忙，向阳生长。
+              </div>
+              <div class="seg" data-seg="3" style="margin-top:14px">
+                <strong>4+1=5</strong>，岁岁皆圆满，年年皆欢喜，愿往后每一个生日，我都能陪在你身边，为你庆生，陪你长大，祝你生日快乐，不止今日，而是朝朝暮暮，岁岁年年。
+              </div>
+            </div>
+            <div class="blessFoot"><b>4+1=5</b>，岁岁皆圆满，年年皆欢喜</div>
+          </div>
+          <div class="ctaRow">
+            <button class="btn primary bouncy" id="reBrowse">重新浏览</button>
+            <button class="btn bouncy" id="backHome2">返回首页</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div id="loader">
+    <div class="loaderBox">
+      <div class="loaderMark"></div>
+      <div class="loaderText">姐姐专属光影正在加载</div>
+      <div class="loaderSub">轻触一次，开启音乐与倒计时</div>
+    </div>
+  </div>
+
+  <div id="intro">
+    <div class="countBox">
+      <div class="countNum" id="countNum">3</div>
+      <div class="countLine">倒计时结束，画面只为蒋婷婷姐姐亮起</div>
+      <div class="countArt"><b>4+1=5</b> · 祝姐姐生日快乐</div>
+    </div>
+  </div>
+
+  <div class="overlay" id="modal">
+    <div class="sheet">
+      <div class="x" id="modalClose">×</div>
+      <div class="big" id="modalTitle">姐姐专属</div>
+      <div class="para" id="modalText">愿你被温柔与光芒环绕。</div>
+      <div class="foot">轻触任意处关闭</div>
+    </div>
+  </div>
+
+  <div class="overlay" id="gameOver">
+    <div class="sheet">
+      <div class="x" id="goClose">×</div>
+      <div class="big" id="goTitle">游戏奖励</div>
+      <div class="para" id="goText"></div>
+      <div class="ctaRow" style="padding:14px 0 0">
+        <button class="btn primary bouncy" id="goReplay">重新游戏</button>
+        <button class="btn bouncy" id="goToBless">进入祝福</button>
+      </div>
+      <div class="foot">愿姐姐忙碌有度 · 辛苦有回甘 · 喜乐常伴</div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
